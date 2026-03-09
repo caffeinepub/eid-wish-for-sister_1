@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 1rem;
+    --background: 0.18 0.06 0;
+    --foreground: 0.97 0.02 10;
+    --card: 0.22 0.05 355;
+    --card-foreground: 0.97 0.02 10;
+    --popover: 0.22 0.05 355;
+    --popover-foreground: 0.97 0.02 10;
+    --primary: 0.65 0.22 355;
+    --primary-foreground: 0.98 0.01 0;
+    --secondary: 0.30 0.08 355;
+    --secondary-foreground: 0.95 0.03 10;
+    --muted: 0.28 0.06 355;
+    --muted-foreground: 0.72 0.08 355;
+    --accent: 0.75 0.18 20;
+    --accent-foreground: 0.15 0.05 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.40 0.10 355;
+    --input: 0.35 0.08 355;
+    --ring: 0.65 0.22 355;
+    --chart-1: 0.65 0.22 355;
+    --chart-2: 0.75 0.18 20;
+    --chart-3: 0.55 0.25 345;
+    --chart-4: 0.80 0.15 30;
+    --chart-5: 0.60 0.20 340;
+    --sidebar: 0.20 0.06 355;
+    --sidebar-foreground: 0.97 0.02 10;
+    --sidebar-primary: 0.65 0.22 355;
+    --sidebar-primary-foreground: 0.98 0.01 0;
+    --sidebar-accent: 0.28 0.06 355;
+    --sidebar-accent-foreground: 0.95 0.03 10;
+    --sidebar-border: 0.40 0.10 355;
+    --sidebar-ring: 0.65 0.22 355;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Playfair Display', Georgia, serif;
+    overflow-x: hidden;
+  }
+}
+
+/* ─── Keyframe Animations ─── */
+@keyframes float-heart {
+  0% { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-20vh) scale(1.2) rotate(20deg); opacity: 0; }
+}
+
+@keyframes fade-slide-in {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sparkle-burst {
+  0% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.3) rotate(180deg); }
+  100% { opacity: 1; transform: scale(1) rotate(360deg); }
+}
+
+@keyframes bounce-gift {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  25% { transform: translateY(-18px) rotate(3deg); }
+  50% { transform: translateY(-8px) rotate(-2deg); }
+  75% { transform: translateY(-14px) rotate(2deg); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px 5px oklch(0.65 0.22 355 / 0.5), 0 0 40px 10px oklch(0.55 0.25 345 / 0.3); }
+  50% { box-shadow: 0 0 35px 10px oklch(0.65 0.22 355 / 0.8), 0 0 60px 20px oklch(0.55 0.25 345 / 0.5); }
+}
+
+@keyframes confetti-pop {
+  0% { opacity: 0; transform: scale(0) rotate(-15deg); }
+  60% { opacity: 1; transform: scale(1.15) rotate(5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes shimmer-text {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes sparkle-float {
+  0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+  50% { transform: translateY(-15px) rotate(180deg) scale(1.3); opacity: 0.7; }
+  100% { transform: translateY(0) rotate(360deg) scale(1); opacity: 1; }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.15); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.1); }
+  56% { transform: scale(1); }
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ─── Utility Classes ─── */
+.animate-float-heart { animation: float-heart linear infinite; }
+.animate-fade-slide-in { animation: fade-slide-in 0.7s ease-out forwards; }
+.animate-sparkle-burst { animation: sparkle-burst 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.animate-bounce-gift { animation: bounce-gift 1.8s ease-in-out infinite; }
+.animate-glow-pulse { animation: glow-pulse 2s ease-in-out infinite; }
+.animate-confetti-pop { animation: confetti-pop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.animate-sparkle-float { animation: sparkle-float 3s ease-in-out infinite; }
+.animate-pulse-ring { animation: pulse-ring 2s ease-in-out infinite; }
+.animate-heartbeat { animation: heartbeat 1.5s ease-in-out infinite; }
+.animate-confetti-fall { animation: confetti-fall linear forwards; }
+
+.font-dancing { font-family: 'Dancing Script', cursive; }
+.font-playfair { font-family: 'Playfair Display', Georgia, serif; }
+.font-urdu { font-family: 'Noto Nastaliq Urdu', 'Noto Serif', serif; }
+
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    oklch(0.88 0.15 20),
+    oklch(0.98 0.05 30),
+    oklch(0.75 0.22 355),
+    oklch(0.98 0.05 30),
+    oklch(0.88 0.15 20)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer-text 3s linear infinite;
+}
+
+.glass-card {
+  background: oklch(0.22 0.07 355 / 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid oklch(0.65 0.22 355 / 0.3);
+  box-shadow: 0 8px 32px oklch(0.10 0.06 355 / 0.4), inset 0 1px 0 oklch(0.80 0.15 355 / 0.2);
+}
+
+.btn-glow {
+  background: linear-gradient(135deg, oklch(0.55 0.25 345), oklch(0.65 0.22 355), oklch(0.70 0.20 10));
+  border: none;
+  color: white;
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+.btn-glow:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.btn-glow:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.valentine-bg {
+  background: radial-gradient(ellipse at 30% 20%, oklch(0.35 0.18 355) 0%, oklch(0.18 0.10 355) 40%, oklch(0.12 0.05 0) 100%);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.urdu-verse {
+  font-family: 'Noto Nastaliq Urdu', 'Noto Serif', serif;
+  direction: rtl;
+  text-align: center;
+  line-height: 2.2;
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+  font-weight: 600;
+  color: oklch(0.92 0.12 20);
+  text-shadow: 0 2px 20px oklch(0.65 0.22 355 / 0.6);
+}
